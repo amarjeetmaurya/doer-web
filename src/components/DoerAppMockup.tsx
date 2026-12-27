@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from 'react'
 import {
   ChevronDown,
   ChevronUp,
+  Globe,
   Mic,
   Pin,
   Settings,
@@ -119,8 +120,13 @@ export function DoerAppMockup() {
                 {/* Header */}
                 <div className="flex items-center justify-between gap-2 border-b border-[#1f1f1f] pb-2.5">
                   <DoerWordmark size="sm" />
-                  <div className="flex items-center gap-2">
-                    <span className="font-mono text-[10px] text-[#7a7a7a]">
+                  <div className="flex items-center gap-1.5">
+                    <span className="inline-flex items-center gap-0.5 text-[9.5px] font-medium text-[#b8b8b8]">
+                      <Globe className="h-[10px] w-[10px] opacity-80" aria-hidden="true" />
+                      <span>{scene.id === 'youtube' ? 'हिन्दी' : 'Auto'}</span>
+                      <ChevronDown className="h-[8.5px] w-[8.5px] opacity-60" aria-hidden="true" />
+                    </span>
+                    <span className="font-mono text-[9.5px] text-[#7a7a7a]">
                       {stepIndex === 0 ? '0 · 0 tok' : scene.stats}
                     </span>
                     <span className="inline-flex items-center gap-1 rounded-[8px] border border-[#3a3a3a] bg-[#181818] px-2 py-1 text-[10px] font-semibold text-white">

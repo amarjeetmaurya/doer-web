@@ -1,5 +1,5 @@
-import { useEffect, useState } from 'react'
-import { ArrowRight, Cpu, Mic, Volume2 } from 'lucide-react'
+import { useEffect, useRef, useState } from 'react'
+import { Cpu, Mic, Volume2 } from 'lucide-react'
 import { EXECUTION_TIERS, VOICE_LOOP } from '../data/content'
 
 const LOOP_ICONS = [
@@ -12,12 +12,71 @@ const LOOP_LABELS = ['Listen', 'Think & Act', 'Respond']
 
 export function HowItWorks() {
   const [activeStep, setActiveStep] = useState(0)
+  const cardRefs = useRef<(HTMLElement | null)[]>([])
 
   useEffect(() => {
-    const timer = window.setInterval(() => {
-      setActiveStep((prev) => (prev + 1) % VOICE_LOOP.length)
-    }, 2200)
-    return () => window.clearInterval(timer)
+    const mq = window.matchMedia('(min-width: 921px)')
+    let intervalId: number | undefined
+    let rafId: number | undefined
+
+    const updateFromScroll = () => {
+      rafId = undefined
+      const viewportCenter = window.innerHeight * 0.5
+      let closestIdx = 0
+      let closestDist = Number.POSITIVE_INFINITY
+
+      cardRefs.current.forEach((el, idx) => {
+        if (!el) return
+        const rect = el.getBoundingClientRect()
+        const cardCenter = rect.top + rect.height / 2
+        const dist = Math.abs(cardCenter - viewportCenter)
+        if (dist < closestDist) {
+          closestDist = dist
+          closestIdx = idx
+        }
+      })
+
+      setActiveStep((prev) => (prev === closestIdx ? prev : closestIdx))
+    }
+
+    const onScrollOrResize = () => {
+      if (rafId !== undefined) return
+      rafId = window.requestAnimationFrame(updateFromScroll)
+    }
+
+    const teardown = () => {
+      if (intervalId !== undefined) {
+        window.clearInterval(intervalId)
+        intervalId = undefined
+      }
+      if (rafId !== undefined) {
+        window.cancelAnimationFrame(rafId)
+        rafId = undefined
+      }
+      window.removeEventListener('scroll', onScrollOrResize)
+      window.removeEventListener('resize', onScrollOrResize)
+    }
+
+    const setup = () => {
+      teardown()
+      if (mq.matches) {
+        intervalId = window.setInterval(() => {
+          setActiveStep((prev) => (prev + 1) % VOICE_LOOP.length)
+        }, 2200)
+      } else {
+        updateFromScroll()
+        window.addEventListener('scroll', onScrollOrResize, { passive: true })
+        window.addEventListener('resize', onScrollOrResize)
+      }
+    }
+
+    setup()
+    mq.addEventListener('change', setup)
+
+    return () => {
+      teardown()
+      mq.removeEventListener('change', setup)
+    }
   }, [])
 
   return (
@@ -39,8 +98,8 @@ export function HowItWorks() {
           </p>
         </div>
 
-        {/* 3-step Voice Loop — quiet step relay (cards stay locked in place) */}
-        <div className="relative mb-8 grid grid-cols-1 gap-5 min-[921px]:grid-cols-3">
+        {/* 3-step Voice Loop — desktop quiet step relay, mobile scroll-driven flow */}
+        <div className="relative mb-8 grid grid-cols-1 gap-9 min-[921px]:grid-cols-3">
           {VOICE_LOOP.map((step, idx) => {
             const isActive = idx === activeStep
             const arrowLit = activeStep === idx + 1
@@ -48,10 +107,13 @@ export function HowItWorks() {
             return (
               <article
                 key={step.badge}
+                ref={(el) => {
+                  cardRefs.current[idx] = el
+                }}
                 onClick={() => setActiveStep(idx)}
                 className={`relative flex cursor-pointer flex-col rounded-3xl border p-7 transition-[border-color,background-color,box-shadow] duration-500 ${
                   isActive
-                    ? 'border-ink/35 bg-white shadow-[0_16px_36px_-26px_rgba(26,23,21,0.28)]'
+                    ? 'border-ink/35 bg-white shadow-[0_16px_36px_-26px_rgba(26,23,21,0.28)] max-[920px]:border-accent/40 max-[920px]:shadow-[0_18px_40px_-22px_rgba(191,90,43,0.34)]'
                     : 'border-line bg-elevated/55 hover:border-line-strong'
                 }`}
               >
@@ -90,16 +152,69 @@ export function HowItWorks() {
                 </div>
 
                 {idx < VOICE_LOOP.length - 1 && (
-                  <span
-                    className={`pointer-events-none absolute top-1/2 -right-3.5 z-10 hidden h-7 w-7 -translate-y-1/2 items-center justify-center rounded-full border transition-colors duration-500 min-[921px]:inline-flex ${
-                      arrowLit
-                        ? 'border-accent/45 bg-accent-soft text-accent'
-                        : 'border-line-strong bg-white text-ink-muted'
-                    }`}
-                    aria-hidden="true"
-                  >
-                    <ArrowRight className="h-3.5 w-3.5" />
-                  </span>
+                  <>
+                    {/* Desktop horizontal handoff arrow */}
+                    <span
+                      className={`pointer-events-none absolute top-1/2 left-[calc(100%+18px)] z-20 hidden h-7 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full border transition-[width,border-color,background-color,color,box-shadow] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] min-[921px]:inline-flex ${
+                        arrowLit
+                          ? 'w-[58px] border-accent/45 bg-accent-soft text-accent shadow-[0_6px_16px_-8px_rgba(191,90,43,0.45)]'
+                          : 'w-7 border-line-strong bg-white text-ink-muted'
+                      }`}
+                      aria-hidden="true"
+                    >
+                      <span className="inline-flex items-center">
+                        <span
+                          className={`block h-[1.5px] rounded-full bg-current transition-[width] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] ${
+                            arrowLit ? 'w-[28px]' : 'w-2'
+                          }`}
+                        />
+                        <svg
+                          viewBox="0 0 6 10"
+                          className="-ml-[4.5px] h-2.5 w-1.5 shrink-0"
+                          fill="none"
+                          stroke="currentColor"
+                          strokeWidth="1.6"
+                          strokeLinecap="round"
+                          strokeLinejoin="round"
+                        >
+                          <path d="M1 1l4 4-4 4" />
+                        </svg>
+                      </span>
+                    </span>
+
+                    {/* Mobile vertical handoff arrow with traveling pulse */}
+                    <span
+                      className={`pointer-events-none absolute top-[calc(100%+18px)] left-1/2 z-20 inline-flex w-7 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full border transition-[height,border-color,background-color,color,box-shadow] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] min-[921px]:hidden ${
+                        arrowLit
+                          ? 'h-[58px] border-accent/45 bg-accent-soft text-accent shadow-[0_8px_18px_-8px_rgba(191,90,43,0.48)]'
+                          : 'h-7 border-line-strong bg-white text-ink-muted'
+                      }`}
+                      aria-hidden="true"
+                    >
+                      <span className="relative inline-flex flex-col items-center">
+                        <span
+                          className={`relative block w-[1.5px] rounded-full bg-current transition-[height] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] ${
+                            arrowLit ? 'h-[28px]' : 'h-2'
+                          }`}
+                        >
+                          {arrowLit && (
+                            <span className="absolute top-0 left-1/2 h-1.5 w-1.5 -translate-x-1/2 rounded-full bg-accent shadow-[0_0_8px_rgba(191,90,43,0.85)] motion-safe:animate-[flowDown_1.25s_cubic-bezier(0.22,1,0.36,1)_infinite]" />
+                          )}
+                        </span>
+                        <svg
+                          viewBox="0 0 10 6"
+                          className="-mt-[4.5px] h-1.5 w-2.5 shrink-0"
+                          fill="none"
+                          stroke="currentColor"
+                          strokeWidth="1.6"
+                          strokeLinecap="round"
+                          strokeLinejoin="round"
+                        >
+                          <path d="M1 1l4 4 4-4" />
+                        </svg>
+                      </span>
+                    </span>
+                  </>
                 )}
               </article>
             )

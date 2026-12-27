@@ -46,7 +46,7 @@ export const MOCKUP_SCENES: MockupScene[] = [
   {
     id: 'youtube',
     workspace: 2,
-    label: 'YouTube',
+    label: 'Browser',
     shortTag: 'Media',
     windowTitle: 'YouTube — Deep Focus Lo-Fi',
     url: 'youtube.com / watch?v=lofi-focus',

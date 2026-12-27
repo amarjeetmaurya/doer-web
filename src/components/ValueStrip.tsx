@@ -14,22 +14,31 @@ const VOICE_EXAMPLES = [
   {
     id: 'hinglish',
     quote: '“Kal ke demo ke liye Alex ko reply draft kar do.”',
-    note: 'Understood in Hinglish · Drafted in English',
+    note: 'Auto-detected Hinglish · Drafted in English',
     result: 'Ready to send · Waiting for confirm',
   },
   {
     id: 'hindi',
     quote: '“सिस्टम की डार्क थीम चालू कर दो।”',
-    note: 'Understood in Hindi · Native UI tree',
+    note: 'Auto-detected Hindi · Native UI tree',
     result: 'Dark theme enabled',
   },
   {
-    id: 'english',
-    quote: '“Open YouTube and play deep focus lo-fi.”',
-    note: 'Understood in English · Fast-path action',
+    id: 'tamil',
+    quote: '“யூடியூப் திறந்து லோ-ஃபை மியூசிக் பிளே பண்ணு.”',
+    note: 'Auto-detected Tamil · Fast-path action',
     result: 'Playing “Midnight Focus”',
   },
+  {
+    id: 'english',
+    quote: '“Open terminal and check available disk space.”',
+    note: 'Auto-detected English · Guarded shell',
+    result: '118 GB free · Tree clean',
+  },
 ]
+
+const INDIAN_LANGUAGES =
+  'हिन्दी · বাংলা · ગુજરાતી · ಕನ್ನಡ · മലയാളം · मराठी · ଓଡ଼ିଆ · ਪੰਜਾਬੀ · தமிழ் · తెలుగు · English'
 
 function MiniCard({
   tag,
@@ -138,14 +147,18 @@ export function ValueStrip() {
               <span className="font-medium text-ink/65">Saaras &amp; Bulbul</span>
             </div>
 
-            <h3 className="mb-3 text-[1.52rem] leading-[1.18] font-semibold tracking-[-0.025em] text-ink">
-              “Speak the way you think — even mid-sentence.”
+            <h3 className="mb-3 text-[1.48rem] leading-[1.18] font-semibold tracking-[-0.025em] text-ink">
+              “Speak the way you think — in your language.”
             </h3>
 
-            <p className="mb-7 text-[0.96rem] leading-[1.6] text-ink/82">
-              Switch naturally between English, Hindi, and Hinglish without
-              changing settings or translating your thoughts into stiff
-              commands.
+            <p className="mb-4 text-[0.95rem] leading-[1.58] text-ink/82">
+              Auto-detect or pick any of 10 Indian languages, English, or
+              Hinglish directly from the header — speech recognition, reasoning,
+              and voice replies all follow automatically.
+            </p>
+
+            <p className="mb-6 text-[0.76rem] leading-[1.6] font-medium text-ink/70">
+              {INDIAN_LANGUAGES}
             </p>
 
             {/* Staggered dark voice → result card: mic, arrow, divider & check stay locked in place */}

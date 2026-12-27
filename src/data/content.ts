@@ -61,14 +61,14 @@ export const SCENARIOS: ScenarioItem[] = [
     id: 'voice',
     tab: 'Multilingual',
     prompt: '“Terminal khol ke mera git status batao.”',
-    language: 'Hinglish',
+    language: '10 Indian languages + English',
     steps: [
-      'Transcribes code-mixed speech accurately without forcing one language.',
-      'Keeps short-term context across your active desktop session.',
-      'Replies naturally with low-latency voice output you can interrupt anytime.',
+      'Auto-detects spoken or typed scripts across Hindi, Tamil, Bengali, Marathi, Telugu, and more.',
+      'Keeps short-term context and replies in the matching language while keeping tool args clean.',
+      'Speaks back naturally with low-latency voice output you can interrupt anytime.',
     ],
     engineLabel: 'Saaras · 105B · Bulbul',
-    note: 'Built for Indian languages',
+    note: 'Auto-detect or manual pick',
   },
 ]
 
@@ -77,7 +77,7 @@ export const VOICE_LOOP = [
     badge: '01 · Listen',
     title: 'Understand natural speech',
     description:
-      'Low-latency speech recognition tuned for English, Hindi, Hinglish, and Indian accents — straight from a compact floating pill.',
+      'Low-latency speech recognition across 10 Indian languages, English, and Hinglish — with Auto-detect or manual selection straight from the header.',
     poweredLabel: 'Powered by',
     poweredName: 'Sarvam Saaras STT',
   },

@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 160" role="img" aria-label="Doer">
-  <rect width="160" height="160" rx="38" fill="#1A1715" />
+  <rect x="1.5" y="1.5" width="157" height="157" rx="37" fill="#1A1715" stroke="#3A342E" stroke-width="3" />
   <g transform="translate(80 80) scale(0.86) translate(-69 -68)" fill="#FAF7F2">
     <path d="M12 12 H70 C103 12 126 35 126 68 C126 101 103 124 70 124 H12 L22 109 H70 C94 109 111 92 111 68 C111 44 94 27 70 27 H12 Z" />
     <path d="M12 34 H70 C91 34 104 48 104 68 C104 88 91 102 70 102 H23 L33 87 H70 C82 87 89 80 89 68 C89 56 82 49 70 49 H12 Z" />

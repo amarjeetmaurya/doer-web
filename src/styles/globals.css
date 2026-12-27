@@ -87,6 +87,23 @@
   }
 }
 
+@keyframes flowDown {
+  0% {
+    opacity: 0;
+    transform: translateY(-2px);
+  }
+  20% {
+    opacity: 1;
+  }
+  78% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(24px);
+  }
+}
+
 @layer base {
   html {
     scroll-behavior: smooth;

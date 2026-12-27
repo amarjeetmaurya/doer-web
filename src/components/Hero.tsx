@@ -134,8 +134,8 @@ export function Hero() {
 
         <p className="mx-auto mb-8 max-w-[54ch] text-[clamp(1rem,1.45vw,1.14rem)] leading-[1.62] text-ink-secondary">
           Doer is a voice-first desktop agent for everyday flow. Speak naturally
-          in English, Hindi, or Hinglish — it acts calmly without hijacking your
-          mouse or constantly taking screenshots.
+          in English, Hinglish, or 10 Indian languages — with automatic
+          detection and zero constant screenshots.
         </p>
 
         <div className="mb-4.5 flex flex-wrap items-center justify-center gap-3">

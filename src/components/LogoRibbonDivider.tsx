@@ -1,10 +1,10 @@
 import { useEffect, useRef } from 'react'
 
 const VOICE_PHRASE =
-  '“Draft a reply to Alex”   ·   “YouTube khol ke deep focus lo-fi play karo”   ·   “Check disk space and git status”   ·   “Switch appearance to dark mode”   ·   '
+  '“Draft a reply to Alex”   ·   “YouTube khol ke lo-fi play karo”   ·   “Check disk space and git status”   ·   “டார்க் தீம் ஆன் பண்ணு”   ·   “নতুন ট্যাব খোলো”   ·   “नया टैब खोलो”   ·   '
 
 const INTENT_PHRASE =
-  'Playwright → Focus Composer   ·   Browser → Play Midnight Focus   ·   Guarded Shell → df -h /home   ·   AT-SPI2 → Dark Theme   ·   '
+  'Playwright → Focus Composer   ·   Browser → Play Midnight Focus   ·   Guarded Shell → df -h /home   ·   AT-SPI2 → Dark Theme   ·   Auto-detect → தமிழ் / বাংলা / हिन्दी   ·   '
 
 // Repeat enough times so every pixel of the 1600px+ path is ALWAYS filled during wrap-around
 const VOICE_REPEATED = VOICE_PHRASE.repeat(4)
