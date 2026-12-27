@@ -82,7 +82,17 @@ export function Footer() {
         </div>
 
         <div className="flex flex-wrap items-center justify-between gap-3 border-t border-line-strong pt-6 text-[0.82rem] text-ink-muted">
-          <span>© {CURRENT_YEAR} Doer</span>
+          <span>
+            © {CURRENT_YEAR} Doer · Built by{' '}
+            <a
+              href="https://github.com/amarjeetmaurya"
+              target="_blank"
+              rel="noreferrer"
+              className="font-medium text-ink transition-colors hover:text-accent"
+            >
+              Amarjeet Maurya
+            </a>
+          </span>
           <span>Voice &amp; reasoning powered by Sarvam AI</span>
         </div>
       </div>

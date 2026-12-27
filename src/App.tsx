@@ -1,3 +1,4 @@
+import { AnnouncementBanner } from './components/AnnouncementBanner'
 import { Footer } from './components/Footer'
 import { Hero } from './components/Hero'
 import { HowItWorks } from './components/HowItWorks'
@@ -25,6 +26,7 @@ function Divider() {
 export function App() {
   return (
     <>
+      <AnnouncementBanner />
       <Navbar />
       <main>
         <Hero />

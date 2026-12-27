@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react'
-import { Download } from 'lucide-react'
+import { Download, Menu, X } from 'lucide-react'
 import { GITHUB_URL, NAV_LINKS } from '../data/content'
 import { DoerWordmark } from './BrandMark'
 import { GitHubIcon } from './GitHubIcon'
@@ -26,7 +26,7 @@ export function Navbar() {
       <div
         className={`mx-auto flex items-center justify-between gap-4 transition-all duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] ${
           scrolled
-            ? 'h-[58px] max-w-[1080px] rounded-full border border-line/80 bg-white/62 px-3 shadow-[0_10px_30px_-16px_rgba(26,23,21,0.22)] backdrop-blur-xl min-[921px]:pl-6 min-[921px]:pr-3'
+            ? 'h-[58px] max-w-[1080px] rounded-full border border-line/80 bg-white/62 pl-5 pr-2.5 shadow-[0_10px_30px_-16px_rgba(26,23,21,0.22)] backdrop-blur-xl min-[921px]:pl-6 min-[921px]:pr-3'
             : 'h-[72px] max-w-[1260px] rounded-none border border-transparent bg-white/0 px-6 shadow-none backdrop-blur-none min-[921px]:px-8'
         }`}
       >
@@ -70,12 +70,16 @@ export function Navbar() {
           </a>
           <button
             type="button"
-            className="inline-flex rounded-full border border-line-strong bg-transparent px-3 py-1.5 text-ink min-[921px]:hidden"
+            className="inline-flex h-[38px] w-[38px] items-center justify-center rounded-full border border-line-strong bg-white/70 text-ink transition-colors hover:bg-elevated min-[921px]:hidden"
             aria-label={menuOpen ? 'Close menu' : 'Open menu'}
             aria-expanded={menuOpen}
             onClick={() => setMenuOpen((prev) => !prev)}
           >
-            {menuOpen ? '✕' : '☰'}
+            {menuOpen ? (
+              <X className="h-[17px] w-[17px]" aria-hidden="true" />
+            ) : (
+              <Menu className="h-[17px] w-[17px]" aria-hidden="true" />
+            )}
           </button>
         </div>
       </div>

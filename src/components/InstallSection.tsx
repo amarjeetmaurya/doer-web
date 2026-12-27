@@ -39,11 +39,11 @@ export function InstallSection() {
         </div>
 
         {/* Thick clean bezel matching Hero mockup, Video frame & 3-tier engine */}
-        <div className="rounded-[30px] border border-line-strong bg-elevated p-2.5 shadow-[0_28px_64px_-36px_rgba(26,23,21,0.28)] min-[761px]:p-3">
-          <div className="rounded-[22px] border border-line bg-white p-6 min-[761px]:p-8">
-            <div className="mb-6 flex flex-wrap items-center justify-between gap-4">
+        <div className="rounded-[26px] border border-line-strong bg-elevated p-2 shadow-[0_28px_64px_-36px_rgba(26,23,21,0.28)] min-[761px]:rounded-[30px] min-[761px]:p-3">
+          <div className="overflow-hidden rounded-[20px] border border-line bg-white p-4 min-[520px]:p-6 min-[761px]:rounded-[22px] min-[761px]:p-8">
+            <div className="mb-6 flex flex-wrap items-center justify-between gap-3">
               <div
-                className="inline-flex gap-1.5 rounded-full border border-line bg-elevated p-1.5"
+                className="grid w-full grid-cols-3 gap-1 rounded-full border border-line bg-elevated p-1 min-[520px]:inline-flex min-[520px]:w-auto min-[520px]:gap-1.5 min-[520px]:p-1.5"
                 role="tablist"
                 aria-label="Operating system"
               >
@@ -55,7 +55,7 @@ export function InstallSection() {
                       type="button"
                       role="tab"
                       aria-selected={isActive}
-                      className={`inline-flex items-center gap-2 rounded-full border px-4 py-1.5 text-[0.84rem] font-semibold transition-colors duration-200 ${
+                      className={`inline-flex items-center justify-center gap-1 whitespace-nowrap rounded-full border px-2 py-1.5 text-[0.76rem] font-semibold transition-colors duration-200 min-[520px]:gap-2 min-[520px]:px-4 min-[520px]:text-[0.84rem] ${
                         isActive
                           ? 'border-line-strong bg-white text-ink shadow-[0_1px_3px_rgba(26,23,21,0.08)]'
                           : 'border-transparent bg-transparent text-ink-secondary hover:text-ink'
@@ -68,7 +68,7 @@ export function InstallSection() {
                           ? 'Windows'
                           : 'macOS'}
                       <span
-                        className={`font-mono text-[0.65rem] font-medium ${
+                        className={`hidden font-mono text-[0.65rem] font-medium min-[420px]:inline ${
                           os === 'linux' ? 'text-sage' : 'text-ink-muted'
                         }`}
                       >

@@ -1,5 +1,4 @@
-// Swap this single constant once your public GitHub repository URL is ready.
-export const GITHUB_URL = 'https://github.com/your-username/doer'
+export const GITHUB_URL = 'https://github.com/amarjeetmaurya/Doer'
 
 export const NAV_LINKS = [
   { label: 'How it works', href: '#how-it-works' },
